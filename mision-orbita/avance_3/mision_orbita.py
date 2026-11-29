@@ -154,3 +154,153 @@ def calcular_consumo_diario(tripulantes):
                CONSUMO_ENERGIA_DIARIO,
                CONSUMO_PROVISIONES_DIARIO_POR_TRIPULANTE * tripulantes]
     return consumo
+
+# ===== Calculo de consumo diario =====
+def calcular_consumo_diario(tripulantes):
+    # Oxigeno y provisiones dependen de los tripulantes, combustible y energia no
+    consumo = [CONSUMO_COMBUSTIBLE_DIARIO,
+               CONSUMO_OXIGENO_DIARIO_POR_TRIPULANTE * tripulantes,
+               CONSUMO_ENERGIA_DIARIO,
+               CONSUMO_PROVISIONES_DIARIO_POR_TRIPULANTE * tripulantes]
+    return consumo
+
+
+# ===== Viaje de ida =====
+def viajar_al_destino(recursos, dias_viaje, tripulantes):
+    # El lanzamiento ya fue autorizado, asi que aqui se resta el consumo de toda
+    # la ida de una vez, sin simular dia por dia (eso queda para el regreso)
+    print("=== VIAJE DE IDA ===")
+    consumo = calcular_consumo_diario(tripulantes)
+
+    nuevos_recursos = []
+    for i in range(len(RECURSOS)):
+        nuevos_recursos.append(recursos[i] - consumo[i] * dias_viaje)
+
+    print(f"La nave llegó a su destino en {dias_viaje} días.")
+    mostrar_recursos(nuevos_recursos)
+    return nuevos_recursos
+
+
+# ===== Verificacion de recursos suficientes para un dia mas =====
+def recursos_alcanzan(recursos, consumo):
+    alcanzan = True
+    for i in range(len(RECURSOS)):
+        if recursos[i] < consumo[i]:
+            alcanzan = False
+
+    return alcanzan
+
+
+# ===== Simulacion del trayecto dia por dia =====
+def simular_trayecto(recursos, dias, tripulantes):
+    # Modifica "recursos" in place (listas se pasan por referencia), asi quien
+    # llama a esta funcion ve el estado final sin tener que reasignar nada
+    consumo = calcular_consumo_diario(tripulantes)
+    dias_completados = 0
+    puede_continuar = True
+
+    while dias_completados < dias and puede_continuar:
+        if recursos_alcanzan(recursos, consumo):
+            for i in range(len(RECURSOS)):
+                recursos[i] = recursos[i] - consumo[i]
+            dias_completados = dias_completados + 1
+            print(f"Día {dias_completados} | Combustible: {recursos[COMBUSTIBLE]} | "
+                  f"Oxígeno: {recursos[OXIGENO]} | Energía: {recursos[ENERGIA]} | "
+                  f"Provisiones: {recursos[PROVISIONES]}")
+        else:
+            puede_continuar = False
+
+    return dias_completados
+
+
+# ===== Presentacion de recursos restantes =====
+def mostrar_recursos(recursos):
+    print("Recursos restantes:")
+    for i in range(len(RECURSOS)):
+        nombre_recurso = RECURSOS[i].capitalize()
+        print(f"- {nombre_recurso}: {recursos[i]} unidades")
+    # Alternativa "mas eficiente" que en realidad es una forma mas legible usando enumerate():
+    # for i, recurso in enumerate(RECURSOS):
+    #     nombre_recurso = recurso.capitalize()
+    #     print(f"- {nombre_recurso}: {recursos[i]} unidades")
+    return
+
+
+# ===== Menu de actividades de exploracion =====
+def mostrar_menu_actividades():
+    # Generado a partir de ACTIVIDADES: agregar una actividad nueva no requiere tocar esto
+    for i in range(len(ACTIVIDADES)):
+        actividad = ACTIVIDADES[i]
+        print(f"{i + 1}. {actividad[ACT_NOMBRE]}")
+    print(f"{len(ACTIVIDADES) + 1}. Finalizar exploración")
+    # Alternativa "mas eficiente" que en realidad es una forma mas legible usando enumerate():
+    # for i, actividad in enumerate(ACTIVIDADES):
+    #     print(f"{i + 1}. {actividad[ACT_NOMBRE]}")
+    # print(f"{len(ACTIVIDADES) + 1}. Finalizar exploración")
+    return
+
+
+# ===== Exploracion del destino =====
+def explorar(recursos):
+    # "recursos" se modifica in place para que el costo de cada actividad se
+    # refleje de una vez en la siguiente vuelta del menu
+    bitacora = []
+    continuar = True
+
+    while continuar:
+        mostrar_menu_actividades()
+        opcion = int(input("Seleccione una actividad: "))
+
+        if 1 <= opcion <= len(ACTIVIDADES):
+            actividad = ACTIVIDADES[opcion - 1]
+            hay_recursos = (recursos[COMBUSTIBLE] >= actividad[ACT_COMBUSTIBLE] and
+                             recursos[ENERGIA] >= actividad[ACT_ENERGIA] and
+                             recursos[PROVISIONES] >= actividad[ACT_PROVISIONES])
+
+            if hay_recursos:
+                recursos[COMBUSTIBLE] = recursos[COMBUSTIBLE] - actividad[ACT_COMBUSTIBLE]
+                recursos[ENERGIA] = recursos[ENERGIA] - actividad[ACT_ENERGIA]
+                recursos[PROVISIONES] = recursos[PROVISIONES] - actividad[ACT_PROVISIONES]
+                bitacora.append([len(bitacora) + 1, actividad[ACT_NOMBRE], actividad[ACT_PUNTOS]])
+                print(f"Actividad realizada: {actividad[ACT_NOMBRE]}. Puntos obtenidos: {actividad[ACT_PUNTOS]}")
+            else:
+                print("Recursos insuficientes para realizar la actividad. La exploración finaliza.")
+                continuar = False
+        elif opcion == len(ACTIVIDADES) + 1:
+            print("Exploración finalizada por la tripulación.")
+            continuar = False
+        else:
+            print("Opción no válida.")
+
+    return bitacora
+
+
+# ===== Conteo de una actividad especifica en la bitacora =====
+def contar_actividad(bitacora, nombre_actividad):
+    # Conteo manual en vez de list.count(), xq el curso no lo permite
+    contador = 0
+    for fila in bitacora:
+        if fila[BIT_ACTIVIDAD] == nombre_actividad:
+            contador = contador + 1
+
+    return contador
+
+
+# ===== Suma de puntos obtenidos en la bitacora =====
+def calcular_puntos(bitacora):
+    # Acumulador manual en vez de sum(), misma restriccion del curso
+    total = 0
+    for fila in bitacora:
+        total = total + fila[BIT_PUNTOS]
+
+    return total
+
+
+# ===== Resumen de la exploracion =====
+def mostrar_resumen_exploracion(bitacora, recursos):
+    print(f"Actividades realizadas: {len(bitacora)}")
+    print(f"Muestras recolectadas: {contar_actividad(bitacora, 'Recolectar muestra')}")
+    print(f"Puntos científicos: {calcular_puntos(bitacora)}")
+    mostrar_recursos(recursos)
+    return
+
