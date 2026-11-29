@@ -21,11 +21,9 @@ ACTIVIDADES = (("Analizar terreno", 0, 8, 0, 10),
                ("Realizar observación", 0, 5, 0, 8),
                ("Sobrevolar la zona", 15, 3, 0, 25))
 
-# Nombres de los recursos en el orden que se usara en todas las listas de recursos
 RECURSOS = ("combustible", "oxigeno", "energia", "provisiones")
-# Recursos que de verdad importan si la nave queda varada (de estos depende sobrevivir)
+# De estos depende sobrevivir si la nave queda varada (combustible no cuenta aqui)
 RECURSOS_VITALES = ("oxigeno", "energia", "provisiones")
-# Posibles resultados finales de una mision
 RESULTADOS = ("Regreso exitoso", "Regreso interrumpido", "Tripulación varada",
               "No autorizada", "No planificada")
 
@@ -59,7 +57,6 @@ MIS_RESULTADO = 3
 MIS_PUNTOS = 4
 
 # ===== Constantes de consumo diario =====
-# Se usan en calcular_consumo_diario y calcular_requeridos para no tener numeros magicos sueltos
 CONSUMO_COMBUSTIBLE_DIARIO = 8
 CONSUMO_OXIGENO_DIARIO_POR_TRIPULANTE = 2
 CONSUMO_ENERGIA_DIARIO = 5
@@ -87,3 +84,13 @@ def mostrar_destinos():
     # for i, destino in enumerate(DESTINOS):
     #     print(f"{i + 1}. {destino[DES_NOMBRE]} ({destino[DES_DIAS]} días)")
     return
+
+
+# ===== Lectura de recursos disponibles =====
+def leer_recursos():
+    # Se construye en el mismo orden que RECURSOS para que todo lo demas sea consistente
+    recursos = []
+    for recurso in RECURSOS:
+        cantidad = int(input(f"Cantidad disponible de {recurso}: "))
+        recursos.append(cantidad)
+    return recursos
