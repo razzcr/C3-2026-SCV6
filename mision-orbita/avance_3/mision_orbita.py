@@ -94,3 +94,63 @@ def leer_recursos():
         cantidad = int(input(f"Cantidad disponible de {recurso}: "))
         recursos.append(cantidad)
     return recursos
+
+
+# ===== Calculo de recursos requeridos para el viaje =====
+def calcular_requeridos(dias_viaje, tripulantes):
+    # Ida y vuelta (factor 2) mas una reserva de seguridad en cada recurso
+    combustible_requerido = dias_viaje * CONSUMO_COMBUSTIBLE_DIARIO * FACTOR_IDA_VUELTA + RESERVA_COMBUSTIBLE
+    oxigeno_requerido = dias_viaje * CONSUMO_OXIGENO_DIARIO_POR_TRIPULANTE * FACTOR_IDA_VUELTA * tripulantes + RESERVA_OXIGENO
+    energia_requerida = dias_viaje * CONSUMO_ENERGIA_DIARIO * FACTOR_IDA_VUELTA + RESERVA_ENERGIA
+    provisiones_requeridas = dias_viaje * tripulantes * FACTOR_IDA_VUELTA + RESERVA_PROVISIONES
+
+    requeridos = [combustible_requerido, oxigeno_requerido, energia_requerida, provisiones_requeridas]
+    return requeridos
+
+
+# ===== Resumen de planificacion =====
+def mostrar_resumen(nombre, destino, dias_viaje, tripulantes, recursos, requeridos):
+    print(f"Misión: {nombre}")
+    print(f"Destino: {destino}")
+    print(f"Duración del viaje de ida: {dias_viaje} días")
+    print(f"Tripulantes: {tripulantes}")
+
+    for i in range(len(RECURSOS)):
+        nombre_recurso = RECURSOS[i].capitalize()
+        print(f"{nombre_recurso}: disponible {recursos[i]} | requerido {requeridos[i]}")
+    # Alternativa "mas eficiente" que en realidad es una forma mas legible usando enumerate():
+    # for i, recurso in enumerate(RECURSOS):
+    #     nombre_recurso = recurso.capitalize()
+    #     print(f"{nombre_recurso}: disponible {recursos[i]} | requerido {requeridos[i]}")
+
+    # El margen de combustible es critico xq no hay como reabastecerse en el camino
+    margen = recursos[COMBUSTIBLE] - requeridos[COMBUSTIBLE]
+    print(f"Margen adicional de combustible: {margen} unidades")
+    if margen < MARGEN_MINIMO:
+        print("Advertencia: el margen adicional de combustible es bajo.")
+    return
+
+
+# ===== Autorizacion de lanzamiento =====
+def autorizar_lanzamiento(disponibles, requeridos):
+    # Bandera manual en vez de all(), pq el curso exige logica explicita
+    autorizado = True
+    for i in range(len(RECURSOS)):
+        if disponibles[i] < requeridos[i]:
+            autorizado = False
+
+    if autorizado:
+        print("Lanzamiento autorizado.")
+    else:
+        print("Lanzamiento no autorizado. La misión debe ser revisada.")
+    return autorizado
+
+
+# ===== Calculo de consumo diario =====
+def calcular_consumo_diario(tripulantes):
+    # Oxigeno y provisiones dependen de los tripulantes, combustible y energia no
+    consumo = [CONSUMO_COMBUSTIBLE_DIARIO,
+               CONSUMO_OXIGENO_DIARIO_POR_TRIPULANTE * tripulantes,
+               CONSUMO_ENERGIA_DIARIO,
+               CONSUMO_PROVISIONES_DIARIO_POR_TRIPULANTE * tripulantes]
+    return consumo
