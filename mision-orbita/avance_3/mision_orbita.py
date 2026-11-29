@@ -2,7 +2,7 @@
 # Archivo: mision_orbita.py
 # Integrante: Carlos Esteban Monge Barquero
 # Fecha: 2026-11-23
-# Version: 3.0 (Avance 3 - entrega final)
+# Version: 5.0 (Avance 3 - entrega final)
 # Descripcion: Sistema de consola "Mision Orbita" que permite planificar y
 #   ejecutar misiones espaciales: calcular recursos requeridos, autorizar el
 #   lanzamiento, simular el viaje de ida, realizar actividades de exploracion,
@@ -304,3 +304,45 @@ def mostrar_resumen_exploracion(bitacora, recursos):
     mostrar_recursos(recursos)
     return
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ===== Punto de entrada del programa =====
+def main():
+    # El historial vive solo en memoria mientras el programa esta abierto
+    historial = []
+    continuar = True
+
+    while continuar:
+        mostrar_menu_principal()
+        opcion = int(input("Seleccione una opción: "))
+
+        if opcion == 1:
+            mision = ejecutar_mision(len(historial) + 1)
+            historial.append(mision)
+        elif opcion == 2:
+            mostrar_historial(historial)
+        elif opcion == 3:
+            continuar = False
+            print("Fin del sistema Misión Órbita.")
+        else:
+            print("Opción no válida.")
+
+    return
+
+
+main()
