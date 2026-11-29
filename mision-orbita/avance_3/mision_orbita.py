@@ -21,3 +21,10 @@ ACTIVIDADES = (("Analizar terreno", 0, 8, 0, 10),
                ("Realizar observación", 0, 5, 0, 8),
                ("Sobrevolar la zona", 15, 3, 0, 25))
 
+# Nombres de los recursos en el orden que se usara en todas las listas de recursos
+RECURSOS = ("combustible", "oxigeno", "energia", "provisiones")
+# Subconjunto de recursos que determinan la supervivencia si la nave queda varada
+RECURSOS_VITALES = ("oxigeno", "energia", "provisiones")
+# Posibles resultados finales de una mision
+RESULTADOS = ("Regreso exitoso", "Regreso interrumpido", "Tripulación varada",
+              "No autorizada", "No planificada")
