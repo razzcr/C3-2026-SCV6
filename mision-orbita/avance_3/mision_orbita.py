@@ -23,7 +23,7 @@ ACTIVIDADES = (("Analizar terreno", 0, 8, 0, 10),
 
 # Nombres de los recursos en el orden que se usara en todas las listas de recursos
 RECURSOS = ("combustible", "oxigeno", "energia", "provisiones")
-# Subconjunto de recursos que determinan la supervivencia si la nave queda varada
+# Recursos que de verdad importan si la nave queda varada (de estos depende sobrevivir)
 RECURSOS_VITALES = ("oxigeno", "energia", "provisiones")
 # Posibles resultados finales de una mision
 RESULTADOS = ("Regreso exitoso", "Regreso interrumpido", "Tripulación varada",
@@ -58,3 +58,32 @@ MIS_DESTINO = 2
 MIS_RESULTADO = 3
 MIS_PUNTOS = 4
 
+# ===== Constantes de consumo diario =====
+# Se usan en calcular_consumo_diario y calcular_requeridos para no tener numeros magicos sueltos
+CONSUMO_COMBUSTIBLE_DIARIO = 8
+CONSUMO_OXIGENO_DIARIO_POR_TRIPULANTE = 2
+CONSUMO_ENERGIA_DIARIO = 5
+CONSUMO_PROVISIONES_DIARIO_POR_TRIPULANTE = 1
+
+# Si el combustible baja de este margen, se avisa
+MARGEN_MINIMO = 10
+
+# ===== Constantes de la formula de requerimientos de ida y vuelta =====
+# El viaje es de ida Y vuelta, por eso se duplica el consumo de la ida
+FACTOR_IDA_VUELTA = 2
+RESERVA_COMBUSTIBLE = 10
+RESERVA_OXIGENO = 5
+RESERVA_ENERGIA = 10
+RESERVA_PROVISIONES = 3
+
+
+# ===== Funciones de presentacion de destinos =====
+def mostrar_destinos():
+    print("Destinos disponibles:")
+    for i in range(len(DESTINOS)):
+        destino = DESTINOS[i]
+        print(f"{i + 1}. {destino[DES_NOMBRE]} ({destino[DES_DIAS]} días)")
+    # Alternativa "mas eficiente" que en realidad es una forma mas legible usando enumerate():
+    # for i, destino in enumerate(DESTINOS):
+    #     print(f"{i + 1}. {destino[DES_NOMBRE]} ({destino[DES_DIAS]} días)")
+    return
