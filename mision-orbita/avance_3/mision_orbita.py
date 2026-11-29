@@ -39,3 +39,22 @@ ACT_COMBUSTIBLE = 1
 ACT_ENERGIA = 2
 ACT_PROVISIONES = 3
 ACT_PUNTOS = 4
+
+# ===== Constantes de posicion para listas de recursos (recursos/requeridos/consumo) =====
+COMBUSTIBLE = 0
+OXIGENO = 1
+ENERGIA = 2
+PROVISIONES = 3
+
+# ===== Constantes de posicion para filas de la bitacora =====
+BIT_NUMERO = 0
+BIT_ACTIVIDAD = 1
+BIT_PUNTOS = 2
+
+# ===== Constantes de posicion para filas de mision/historial =====
+MIS_NUMERO = 0
+MIS_NOMBRE = 1
+MIS_DESTINO = 2
+MIS_RESULTADO = 3
+MIS_PUNTOS = 4
+
