@@ -28,3 +28,14 @@ RECURSOS_VITALES = ("oxigeno", "energia", "provisiones")
 # Posibles resultados finales de una mision
 RESULTADOS = ("Regreso exitoso", "Regreso interrumpido", "Tripulación varada",
               "No autorizada", "No planificada")
+
+# ===== Constantes de posicion para DESTINOS =====
+DES_NOMBRE = 0
+DES_DIAS = 1
+
+# ===== Constantes de posicion para ACTIVIDADES =====
+ACT_NOMBRE = 0
+ACT_COMBUSTIBLE = 1
+ACT_ENERGIA = 2
+ACT_PROVISIONES = 3
+ACT_PUNTOS = 4
