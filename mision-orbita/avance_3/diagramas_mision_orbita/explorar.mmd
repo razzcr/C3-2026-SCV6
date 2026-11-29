@@ -1,0 +1,34 @@
+---
+title: explorar
+---
+flowchart TD
+    Inicio["Inicio: explorar(recursos)"]
+    P1["bitacora = []"]
+    P2["continuar = True"]
+    D1{"continuar?"}
+    C1[["mostrar_menu_actividades()"]]
+    P3["Leer opcion"]
+    D2{"1 <= opcion <= len(ACTIVIDADES)?"}
+    P4["actividad = ACTIVIDADES[opcion - 1]"]
+    D3{"recursos[COMBUSTIBLE] >= actividad[ACT_COMBUSTIBLE] and recursos[ENERGIA] >= actividad[ACT_ENERGIA] and recursos[PROVISIONES] >= actividad[ACT_PROVISIONES]?"}
+    P5["recursos[COMBUSTIBLE] = recursos[COMBUSTIBLE] - actividad[ACT_COMBUSTIBLE]<br/>recursos[ENERGIA] = recursos[ENERGIA] - actividad[ACT_ENERGIA]<br/>recursos[PROVISIONES] = recursos[PROVISIONES] - actividad[ACT_PROVISIONES]<br/>bitacora.append([len(bitacora)+1, actividad[ACT_NOMBRE], actividad[ACT_PUNTOS]])"]
+    M1["Mostrar: 'Actividad realizada: actividad[ACT_NOMBRE]. Puntos obtenidos: actividad[ACT_PUNTOS]'"]
+    M2["Mostrar: 'Recursos insuficientes para realizar la actividad. La exploración finaliza.'"]
+    P6["continuar = False"]
+    D4{"opcion == len(ACTIVIDADES) + 1?"}
+    M3["Mostrar: 'Exploración finalizada por la tripulación.'"]
+    P7["continuar = False"]
+    M4["Mostrar: 'Opción no válida.'"]
+    Fin["Fin: retorna bitacora"]
+
+    Inicio --> P1 --> P2 --> D1
+    D1 -->|No| Fin
+    D1 -->|Sí| C1 --> P3 --> D2
+    D2 -->|No| D4
+    D2 -->|Sí| P4 --> D3
+    Fin ~~~ D4
+    D3 -->|No| M2 --> P6 --> D1
+    D3 -->|Sí| P5 --> M1 --> D1
+    D4 -->|No| M4 --> D1
+    D4 -->|Sí| M3 --> P7 --> D1
+    Fin ~~~ M4

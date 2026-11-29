@@ -1,0 +1,20 @@
+---
+title: obtener_limitantes
+---
+flowchart TD
+    Inicio["Inicio: obtener_limitantes(dias_por_recurso, minimo)"]
+    P1["limitantes = []"]
+    P2["i = 0"]
+    D1{"i < len(RECURSOS_VITALES)?"}
+    D2{"dias_por_recurso[i] == minimo?"}
+    P3["limitantes.append(RECURSOS_VITALES[i])"]
+    P4["i = i + 1"]
+    P4b["i = i + 1"]
+    Fin["Fin: retorna limitantes"]
+
+    Inicio --> P1 --> P2 --> D1
+    D1 -->|No| Fin
+    D1 -->|Sí| D2
+    D2 -->|No| P4b --> D1
+    D2 -->|Sí| P3 --> P4 --> D1
+    Fin ~~~ P4b
