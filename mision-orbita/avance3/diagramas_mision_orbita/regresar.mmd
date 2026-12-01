@@ -12,7 +12,7 @@ flowchart TD
     D2{"dias_completados == dias_viaje?"}
     M1["Mostrar: 'La tripulación regresó exitosamente a la Tierra.'"]
     C3[["mostrar_recursos(recursos)"]]
-    R1["resultado = 'Regreso exitoso'"]
+    R1["resultado = RESULTADOS[RES_EXITOSO]"]
 
     M2["Mostrar: 'El regreso se interrumpió en el día dias_completados + 1.'"]
     C4[["calcular_consumo_diario(tripulantes)"]]
@@ -25,7 +25,7 @@ flowchart TD
     P5["i = i + 1"]
     P5b["i = i + 1"]
     M4["Mostrar: 'La tripulación no completó el regreso.'"]
-    R2["resultado = 'Regreso interrumpido'"]
+    R2["resultado = RESULTADOS[RES_INTERRUMPIDO]"]
 
     M5["Mostrar: 'La tripulación quedó varada en el destino.'"]
     C5[["calcular_supervivencia(recursos, tripulantes)"]]
@@ -39,7 +39,7 @@ flowchart TD
     P10["limitantes = resultado de obtener_limitantes(dias_por_recurso, minimo)"]
     M7["Mostrar: 'Supervivencia estimada: minimo días'"]
     M8["Mostrar: 'Recurso(s) limitante(s): ', unidos por coma de limitantes"]
-    R3["resultado = 'Tripulación varada'"]
+    R3["resultado = RESULTADOS[RES_VARADA]"]
 
     Fin["Fin: retorna resultado"]
 
