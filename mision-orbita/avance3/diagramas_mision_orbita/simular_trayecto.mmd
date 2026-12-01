@@ -1,0 +1,31 @@
+---
+title: simular_trayecto
+---
+flowchart TD
+    Inicio["Inicio: simular_trayecto(recursos, dias, tripulantes)"]
+    C1[["calcular_consumo_diario(tripulantes)"]]
+    P1["consumo = resultado de calcular_consumo_diario(tripulantes)"]
+    P2["dias_completados = 0"]
+    P3["puede_continuar = True"]
+    D1{"dias_completados < dias and puede_continuar?"}
+    C2[["recursos_alcanzan(recursos, consumo)"]]
+    D2{"recursos_alcanzan(recursos, consumo)?"}
+    L1["i = 0"]
+    DL{"i < len(RECURSOS)?"}
+    PL["recursos[i] = recursos[i] - consumo[i]"]
+    PLi["i = i + 1"]
+    P4["dias_completados = dias_completados + 1"]
+    P5["Mostrar: 'Día dias_completados | Combustible: recursos[COMBUSTIBLE] | Oxígeno: recursos[OXIGENO] | Energía: recursos[ENERGIA] | Provisiones: recursos[PROVISIONES]'"]
+    P6["puede_continuar = False"]
+    Fin["Fin: retorna dias_completados"]
+
+    Inicio --> C1 --> P1 --> P2 --> P3 --> D1
+    D1 -->|No| Fin
+    D1 -->|Sí| C2 --> D2
+    D2 -->|Sí| L1 --> DL
+    D2 -->|No| P6 --> D1
+    Fin ~~~ P6
+    DL -->|No| P4 --> P5 --> D1
+    DL -->|Sí| PL --> PLi --> DL
+    PL ~~~ P4
+    PL ~~~ P5

@@ -1,0 +1,22 @@
+---
+title: mostrar_historial
+---
+flowchart TD
+    Inicio["Inicio: mostrar_historial(historial)"]
+    M1["Mostrar: '=== HISTORIAL DE MISIONES ==='"]
+    D1{"len(historial) == 0?"}
+    M2["Mostrar: 'No hay misiones registradas.'"]
+    C1[["ordenar_historial(historial)"]]
+    P1["historial_ordenado = resultado de ordenar_historial(historial)"]
+    D2{"¿Quedan misiones en historial_ordenado?"}
+    P3["mision = siguiente mision de historial_ordenado"]
+    C2[["linea_mision(mision)"]]
+    M3["Mostrar: resultado de linea_mision(mision)"]
+    Fin["Fin"]
+
+    Inicio --> M1 --> D1
+    D1 -->|No| C1 --> P1 --> D2
+    D1 -->|Sí| M2 --> Fin
+    D2 -->|No| Fin
+    D2 -->|Sí| P3 --> C2 --> M3 --> D2
+    M2 ~~~ P3

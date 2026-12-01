@@ -1,0 +1,49 @@
+---
+title: ejecutar_mision
+---
+flowchart TD
+    Inicio["Inicio: ejecutar_mision(numero)"]
+    M1["Mostrar: '=== PLANIFICACIÓN ==='"]
+    P1["Leer nombre"]
+    P2["Leer tripulantes"]
+    C1[["mostrar_destinos()"]]
+    P3["Leer opcion"]
+    D1{"opcion < 1 or opcion > len(DESTINOS)?"}
+
+    M2["Mostrar: 'Opción de destino no válida. La misión no puede planificarse.'"]
+    A1["destino_nombre = 'Ninguno'<br/>resultado = RESULTADOS[RES_NO_PLANIFICADA]<br/>bitacora = []<br/>puntos = 0"]
+
+    A2["destino = DESTINOS[opcion - 1]<br/>destino_nombre = destino[DES_NOMBRE]<br/>dias_viaje = destino[DES_DIAS]"]
+    C2[["leer_recursos()"]]
+    A3["recursos = resultado de leer_recursos()"]
+    C3[["calcular_requeridos(dias_viaje, tripulantes)"]]
+    A4["requeridos = resultado de calcular_requeridos(dias_viaje, tripulantes)"]
+    C4[["mostrar_resumen(nombre, destino_nombre, dias_viaje, tripulantes, recursos, requeridos)"]]
+    C5[["autorizar_lanzamiento(recursos, requeridos)"]]
+    D2{"not autorizar_lanzamiento(recursos, requeridos)?"}
+
+    A5["resultado = RESULTADOS[RES_NO_AUTORIZADA]<br/>bitacora = []<br/>puntos = 0"]
+
+    C6[["viajar_al_destino(recursos, dias_viaje, tripulantes)"]]
+    A6["recursos = resultado de viajar_al_destino(recursos, dias_viaje, tripulantes)"]
+    M4["Mostrar: 'La nave llegó a ', destino_nombre, ' en ', dias_viaje, ' días.'"]
+    C12[["mostrar_recursos(recursos)"]]
+    M3["Mostrar: '=== EXPLORACIÓN ==='"]
+    C7[["explorar(recursos)"]]
+    A7["bitacora = resultado de explorar(recursos)"]
+    C8[["mostrar_resumen_exploracion(bitacora, recursos)"]]
+    C9[["regresar(recursos, dias_viaje, tripulantes)"]]
+    A8["resultado = resultado de regresar(recursos, dias_viaje, tripulantes)"]
+    C10[["calcular_puntos(bitacora)"]]
+    A9["puntos = resultado de calcular_puntos(bitacora)"]
+
+    J1["mision = [numero, nombre, destino_nombre, resultado, puntos]"]
+    C11[["mostrar_reporte(mision, bitacora)"]]
+    Fin["Fin: retorna mision"]
+
+    Inicio --> M1 --> P1 --> P2 --> C1 --> P3 --> D1
+    D1 -->|No| A2 --> C2 --> A3 --> C3 --> A4 --> C4 --> C5 --> D2
+    D1 -->|Sí| M2 --> A1 --> J1
+    D2 -->|No| C6 --> A6 --> M4 --> C12 --> M3 --> C7 --> A7 --> C8 --> C9 --> A8 --> C10 --> A9 --> J1
+    D2 -->|Sí| A5 --> J1
+    J1 --> C11 --> Fin

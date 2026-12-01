@@ -1,0 +1,56 @@
+---
+title: regresar
+---
+flowchart TD
+    Inicio["Inicio: regresar(recursos, dias_viaje, tripulantes)"]
+    M0["Mostrar: '=== REGRESO ==='"]
+    C1[["puede_regresar(recursos, dias_viaje)"]]
+    D1{"puede_regresar(recursos, dias_viaje)?"}
+
+    C2[["simular_trayecto(recursos, dias_viaje, tripulantes)"]]
+    P1["dias_completados = resultado de simular_trayecto(...)"]
+    D2{"dias_completados == dias_viaje?"}
+    M1["Mostrar: 'La tripulación regresó exitosamente a la Tierra.'"]
+    C3[["mostrar_recursos(recursos)"]]
+    R1["resultado = RESULTADOS[RES_EXITOSO]"]
+
+    M2["Mostrar: 'El regreso se interrumpió en el día dias_completados + 1.'"]
+    C4[["calcular_consumo_diario(tripulantes)"]]
+    P2["consumo = resultado de calcular_consumo_diario(tripulantes)"]
+    P3["i = 0"]
+    D3{"i < len(RECURSOS_VITALES)?"}
+    P4["recurso_vital = RECURSOS_VITALES[i]<br/>posicion_recurso = RECURSOS.index(recurso_vital)"]
+    D4{"recursos[posicion_recurso] < consumo[posicion_recurso]?"}
+    M3["Mostrar: 'Recurso insuficiente: recurso_vital'"]
+    P5["i = i + 1"]
+    P5b["i = i + 1"]
+    M4["Mostrar: 'La tripulación no completó el regreso.'"]
+    R2["resultado = RESULTADOS[RES_INTERRUMPIDO]"]
+
+    M5["Mostrar: 'La tripulación quedó varada en el destino.'"]
+    C5[["calcular_supervivencia(recursos, tripulantes)"]]
+    P6["dias_por_recurso = resultado de calcular_supervivencia(recursos, tripulantes)"]
+    P7["i = 0"]
+    D5{"i < len(RECURSOS_VITALES)?"}
+    M6["Mostrar: 'Días por RECURSOS_VITALES[i]: dias_por_recurso[i]'"]
+    P8["i = i + 1"]
+    P9["minimo = min(dias_por_recurso)"]
+    C6[["obtener_limitantes(dias_por_recurso, minimo)"]]
+    P10["limitantes = resultado de obtener_limitantes(dias_por_recurso, minimo)"]
+    M7["Mostrar: 'Supervivencia estimada: minimo días'"]
+    M8["Mostrar: 'Recurso(s) limitante(s): ', unidos por coma de limitantes"]
+    R3["resultado = RESULTADOS[RES_VARADA]"]
+
+    Fin["Fin: retorna resultado"]
+
+    Inicio --> M0 --> C1 --> D1
+    D1 -->|No| M5 --> C5 --> P6 --> P7 --> D5
+    D1 -->|Sí| C2 --> P1 --> D2
+    D2 -->|Sí| M1 --> C3 --> R1 --> Fin
+    D2 -->|No| M2 --> C4 --> P2 --> P3 --> D3
+    D3 -->|No| M4 --> R2 --> Fin
+    D3 -->|Sí| P4 --> D4
+    D4 -->|No| P5b --> D3
+    D4 -->|Sí| M3 --> P5 --> D3
+    D5 -->|No| P9 --> C6 --> P10 --> M7 --> M8 --> R3 --> Fin
+    D5 -->|Sí| M6 --> P8 --> D5

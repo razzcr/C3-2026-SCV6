@@ -1,0 +1,31 @@
+---
+title: main
+---
+flowchart TD
+    Inicio["Inicio: main()"]
+    P1["historial = []"]
+    P2["continuar = True"]
+    D1{"continuar?"}
+    C1[["mostrar_menu_principal()"]]
+    P3["Leer opcion"]
+    D2{"opcion == 1?"}
+    C2[["ejecutar_mision(len(historial) + 1)"]]
+    A1["mision = resultado de ejecutar_mision(len(historial) + 1)<br/>historial.append(mision)"]
+    D3{"opcion == 2?"}
+    C3[["mostrar_historial(historial)"]]
+    D4{"opcion == 3?"}
+    A2["continuar = False"]
+    M1["Mostrar: 'Fin del sistema Misión Órbita.'"]
+    M2["Mostrar: 'Opción no válida.'"]
+    Fin["Fin"]
+
+    Inicio --> P1 --> P2 --> D1
+    D1 -->|No| Fin
+    D1 -->|Sí| C1 --> P3 --> D2
+    D2 -->|No| D3
+    D2 -->|Sí| C2 --> A1 --> D1
+    D3 -->|No| D4
+    D3 -->|Sí| C3 --> D1
+    D4 -->|No| M2 --> D1
+    D4 -->|Sí| A2 --> M1 --> D1
+    Fin ~~~ M2
