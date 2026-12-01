@@ -1,5 +1,5 @@
 ---
-title: explorar_recursos
+title: explorar
 ---
 flowchart TD
     Inicio["Inicio: explorar(recursos)"]
@@ -10,7 +10,8 @@ flowchart TD
     P3["Leer opcion"]
     D2{"1 <= opcion <= len(ACTIVIDADES)?"}
     P4["actividad = ACTIVIDADES[opcion - 1]"]
-    D3{"recursos[COMBUSTIBLE] >= actividad[ACT_COMBUSTIBLE] and recursos[ENERGIA] >= actividad[ACT_ENERGIA] and recursos[PROVISIONES] >= actividad[ACT_PROVISIONES]?"}
+    P4b["hay_recursos = recursos[COMBUSTIBLE] >= actividad[ACT_COMBUSTIBLE] and recursos[ENERGIA] >= actividad[ACT_ENERGIA] and recursos[PROVISIONES] >= actividad[ACT_PROVISIONES]"]
+    D3{"hay_recursos?"}
     P5["recursos[COMBUSTIBLE] = recursos[COMBUSTIBLE] - actividad[ACT_COMBUSTIBLE]<br/>recursos[ENERGIA] = recursos[ENERGIA] - actividad[ACT_ENERGIA]<br/>recursos[PROVISIONES] = recursos[PROVISIONES] - actividad[ACT_PROVISIONES]<br/>bitacora.append([len(bitacora)+1, actividad[ACT_NOMBRE], actividad[ACT_PUNTOS]])"]
     M1["Mostrar: 'Actividad realizada: actividad[ACT_NOMBRE]. Puntos obtenidos: actividad[ACT_PUNTOS]'"]
     M2["Mostrar: 'Recursos insuficientes para realizar la actividad. La exploración finaliza.'"]
@@ -25,7 +26,7 @@ flowchart TD
     D1 -->|No| Fin
     D1 -->|Sí| C1 --> P3 --> D2
     D2 -->|No| D4
-    D2 -->|Sí| P4 --> D3
+    D2 -->|Sí| P4 --> P4b --> D3
     Fin ~~~ D4
     D3 -->|No| M2 --> P6 --> D1
     D3 -->|Sí| P5 --> M1 --> D1

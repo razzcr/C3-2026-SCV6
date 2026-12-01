@@ -8,17 +8,15 @@ flowchart TD
     C1[["ordenar_bitacora(bitacora)"]]
     M2["Mostrar: 'Sin actividades registradas.'"]
     P1["bitacora_ordenada = resultado de ordenar_bitacora(bitacora)"]
-    P2["i = 0"]
-    D2{"i < len(bitacora_ordenada)?"}
-    P3["fila = bitacora_ordenada[i]"]
+    D2{"¿Quedan filas en bitacora_ordenada?"}
+    P3["fila = siguiente fila de bitacora_ordenada"]
     M3["Mostrar: '#fila[BIT_NUMERO] fila[BIT_ACTIVIDAD] - fila[BIT_PUNTOS] puntos'"]
-    P4["i = i + 1"]
     Fin["Fin"]
 
     Inicio --> M1 --> D1
-    D1 -->|No| C1 --> P1 --> P2 --> D2
+    D1 -->|No| C1 --> P1 --> D2
     D1 -->|Sí| M2 --> Fin
-    M2 ~~~ P4
+    M2 ~~~ M3
     M2 ~~~ D2
     D2 -->|No| Fin
-    D2 -->|Sí| P3 --> M3 --> P4 --> D2
+    D2 -->|Sí| P3 --> M3 --> D2
